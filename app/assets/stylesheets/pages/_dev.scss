@@ -1,0 +1,264 @@
+// The dev page, drawn like a blueprint in the site's own black and white.
+.page-dev {
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --mono: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  padding: 1.5rem;
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(var(--grid-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line) 2px, transparent 2px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  color: var(--text-primary);
+  font-family: var(--mono);
+  line-height: 1.5;
+
+  h1, h2, h3, p, a { font-family: inherit; }
+  h1, h2 { text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { margin: 0; font-size: 2.2rem; }
+  h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+  h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+  p { margin: 0 0 1rem; max-width: 70ch; }
+  code { color: var(--text-muted); }
+  svg:hover { color: inherit; }
+
+  figure { margin: 0; }
+  figcaption { color: var(--text-muted); font-size: 0.8rem; }
+
+  .base-btn-1, .base-btn-2, .base-btn-2-mini, .base-btn-3, .base-btn-4, .base-btn-5 { margin: 0; }
+  .form-textarea { min-height: 90px; font-family: inherit; font-weight: 400; }
+  .form-input { font-family: inherit; font-weight: 400; }
+  .form-textarea::placeholder, .form-input::placeholder { color: var(--text-muted); }
+}
+
+[data-theme="dark"] .page-dev {
+  --grid-line: rgba(255, 255, 255, 0.09);
+
+  input[type="date"] { color-scheme: dark; }
+}
+
+.page-dev__sheet {
+  max-width: 1100px;
+  margin: 0 auto;
+  border: 2px solid var(--border-default);
+  outline: 1px solid var(--border-default);
+  outline-offset: 5px;
+}
+
+.page-dev__header { padding: 2rem 1.5rem; }
+
+.page-dev__header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+
+  a { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.page-dev__figure {
+  padding: 1.75rem 1.5rem;
+  border-top: 1px dashed var(--border-default);
+  scroll-margin-top: 1rem;
+
+  h2 span {
+    display: inline-block;
+    margin-right: 0.6rem;
+    padding: 0 0.5rem;
+    border: 1.5px solid var(--border-default);
+  }
+}
+
+.page-dev__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 1.75rem 1.25rem;
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  // A dimension line, as on a technical drawing.
+  figcaption {
+    position: relative;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--text-muted);
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      height: 9px;
+      border-left: 1px solid var(--text-muted);
+    }
+    &::before { left: 0; }
+    &::after { right: 0; }
+  }
+}
+
+.page-dev__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+
+  figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0.25rem 0.5rem;
+    border: 1px solid var(--text-muted);
+  }
+
+  .user-icon { width: 30px; height: 30px; }
+}
+
+.page-dev__themes,
+.page-dev__controls,
+.page-dev__output {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+
+  > * { min-width: 0; }
+}
+
+.page-dev__theme {
+  padding: 1rem;
+  border: 1px solid var(--border-default);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.page-dev__color {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+
+  span {
+    width: 44px;
+    height: 24px;
+    border: 1px solid var(--text-muted);
+  }
+}
+
+.page-dev__output { margin-top: 1.5rem; }
+
+.page-dev__code {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-default);
+  background: var(--bg-secondary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#markdown .base-btn-2 { margin-top: 1rem; }
+
+.page-dev table { border-collapse: collapse; }
+
+.page-dev__tables {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+
+  table {
+    flex: 1 1 0;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-default);
+    font-size: 0.85rem;
+  }
+
+  caption {
+    padding: 0.4rem;
+    border: 2px solid var(--border-default);
+    border-bottom: 0;
+    font-weight: bold;
+  }
+
+  th, td { padding: 0.2rem 0.6rem; text-align: left; }
+  th { font-weight: 400; }
+  td { color: var(--text-muted); text-align: right; }
+}
+
+.page-dev__link {
+  flex: 0 0 120px;
+  margin-top: 5rem;
+  border-top: 2px solid var(--border-default);
+  font-size: 0.8rem;
+  text-align: center;
+
+  span { display: block; padding: 0.4rem; }
+}
+
+.page-dev__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    padding: 1rem;
+    border: 1px solid var(--border-default);
+    counter-increment: step;
+  }
+
+  strong { display: block; }
+  strong::before { content: counter(step) ". "; }
+}
+
+.page-dev__scroll { overflow-x: auto; }
+
+.page-dev__routes {
+  width: 100%;
+  font-size: 0.9rem;
+
+  th, td {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--text-muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
+.page-dev__title-block {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 2px solid var(--border-default);
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 420px);
+    margin: 0;
+    border-left: 2px solid var(--border-default);
+  }
+
+  dl div { padding: 0.5rem 0.75rem; border: 1px solid var(--text-muted); }
+  dt { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+  dd { margin: 0; }
+}
+
+@media (max-width: 800px) {
+  .page-dev { padding: 0.9rem 0.75rem; }
+  .page-dev h1 { font-size: 1.7rem; }
+  .page-dev__header, .page-dev__figure { padding-left: 1rem; padding-right: 1rem; }
+
+  .page-dev__tables { flex-direction: column; align-items: stretch; }
+  .page-dev__link {
+    flex: none;
+    margin: 0 0 0 2rem;
+    border-top: 0;
+    border-left: 2px solid var(--border-default);
+    text-align: left;
+  }
+}

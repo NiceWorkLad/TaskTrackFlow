@@ -1,0 +1,13 @@
+<% html = MarkdownRenderer.render(text) %>
+<%= turbo_frame_tag "dev-markdown" do %>
+  <div class="page-dev__output">
+    <div>
+      <h3>What you see</h3>
+      <div class="markdown-preview wrap-text-word-break"><%= raw html %></div>
+    </div>
+    <div>
+      <h3>What the server sent</h3>
+      <pre class="page-dev__code"><%= html %></pre>
+    </div>
+  </div>
+<% end %>

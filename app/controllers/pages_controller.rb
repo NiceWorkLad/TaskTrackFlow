@@ -1,14 +1,15 @@
 class PagesController < ApplicationController
+  MARKDOWN_DEMO_LIMIT = 5_000
+
   def docs
   end
 
   def dev
-  flash_type = params[:flash_type]
-  flash_message = params[:flash_message]
-
-  if flash_type.present? && flash_message.present?
-    flash[flash_type.to_sym] = flash_message
   end
-  render :dev
+
+  # The Markdown tester on the dev page. Nothing is saved.
+  def dev_markdown
+    text = params[:text].to_s.first(MARKDOWN_DEMO_LIMIT)
+    render partial: "pages/dev/markdown", locals: { text: text }
   end
 end

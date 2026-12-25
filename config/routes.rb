@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   get "/docs", to: "pages#docs"
   get "/profile", to: "pages#profile"
   get "/dev", to: "pages#dev"
+  post "/dev/markdown", to: "pages#dev_markdown", as: :dev_markdown
   get "/privacy", to: "pages#privacy"
   get "/terms", to: "pages#terms"
 

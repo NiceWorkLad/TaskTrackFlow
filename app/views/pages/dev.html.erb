@@ -1,8 +1,39 @@
-<div class="container">
-  <button class="notice alert-info" role="alert" onclick="alert('<%= @alert_message %>')">
-    Click me
-  </button>
+<% content_for :title, "Dev Page | Task Track Flow" %>
+<div class="page-dev">
+  <div class="page-dev__sheet">
+    <header class="page-dev__header">
+      <h1>Dev Page</h1>
+      <p>The parts this site is built from, and a look at how they fit together. Everything here is safe to press: nothing is saved.</p>
+      <nav aria-label="Figures">
+        <% { "buttons" => "Buttons", "icons" => "Icons", "colors" => "Colors", "controls" => "Controls", "tags" => "Tags", "markdown" => "Markdown", "data" => "Data", "comment" => "Life of a comment", "routes" => "Routes" }.each do |id, name| %>
+          <a href="#<%= id %>"><%= name %></a>
+        <% end %>
+      </nav>
+    </header>
 
-  <h1><%= @page_title %></h1>
-  <p><%= link_to "Back to Home", root_path %></p>
+    <%= render "pages/dev/parts" %>
+
+    <section class="page-dev__figure" id="markdown">
+      <h2><span>Fig. 6</span> Markdown tester</h2>
+      <p>Task text is written in Markdown. The server turns it into HTML and strips anything unsafe.</p>
+      <%= form_with url: dev_markdown_path, data: { turbo_frame: "dev-markdown" } do |form| %>
+        <%= form.text_area :text, value: "## Try me\n\nSome **bold** text and a [link](https://example.com).\n\n- Write it\n- Ship it\n\n<script>alert('stripped')</script>",
+              class: "form-textarea", "aria-label": "Markdown to try", maxlength: PagesController::MARKDOWN_DEMO_LIMIT,
+              data: { controller: "auto-grow", action: "input->auto-grow#resize" } %>
+        <%= form.submit "Run it", class: "base-btn-2 base-btn-2--primary" %>
+      <% end %>
+      <%= turbo_frame_tag "dev-markdown" %>
+    </section>
+
+    <%= render "pages/dev/backend" %>
+
+    <footer class="page-dev__title-block">
+      <dl>
+        <div><dt>Project</dt><dd>Task Track Flow</dd></div>
+        <div><dt>Drawing</dt><dd>Dev Page</dd></div>
+        <div><dt>Scale</dt><dd>1 : 1</dd></div>
+        <div><dt>Date</dt><dd><%= Date.current.iso8601 %></dd></div>
+      </dl>
+    </footer>
+  </div>
 </div>
