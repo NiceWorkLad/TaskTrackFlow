@@ -31,10 +31,10 @@
 
   <section class="page-profile__section">
     <h2 class="page-profile__heading"><%= render "shared/icons/theme" %> Appearance</h2>
-    <fieldset class="theme-switch">
-      <legend class="theme-switch__legend">Theme</legend>
+    <fieldset class="switch">
+      <legend class="switch__legend">Theme</legend>
       <% { "light" => "sun", "dark" => "moon", "device" => "device" }.each do |mode, icon| %>
-        <label class="theme-switch__option">
+        <label class="switch__option">
           <input type="radio" name="theme" value="<%= mode %>" autocomplete="off"
                  data-theme-target="option" data-action="theme#choose">
           <span><%= render "shared/icons/#{icon}" %> <%= mode.capitalize %></span>
@@ -72,7 +72,7 @@
   <section class="page-profile__section page-profile__section--danger">
     <h2 class="page-profile__heading"><%= render "shared/icons/trash" %> Cancel my account</h2>
     <p>Unhappy with your account?</p>
-    <%= button_to "Cancel my account", registration_path(user), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "base-btn-2", method: :delete %>
+    <%= button_to "Cancel my account", registration_path(user), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "base-btn-2 base-btn-2--danger", method: :delete %>
   </section>
 <% else %>
   <h1>Profile</h1>

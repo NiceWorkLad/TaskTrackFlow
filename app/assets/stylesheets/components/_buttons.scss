@@ -89,6 +89,20 @@ $btn-size-xl-font-size: 18px;
     outline: 3px solid var(--danger-color);
   }
 
+  // The main action on a page.
+  .base-btn-2--primary {
+    background: var(--border-default);
+    color: var(--bg-primary);
+  }
+
+  // Deletes something.
+  .base-btn-2--danger {
+    border-color: var(--accent-color);
+    box-shadow: 3px 3px 0 var(--accent-color);
+  }
+  .base-btn-2--danger:hover { box-shadow: 6px 6px 0 var(--accent-color); }
+  .base-btn-2--danger:active { box-shadow: 0 0 0 var(--accent-color); }
+
   .base-btn-3 {
     position: relative;
     padding: 0.75rem 2.4rem;

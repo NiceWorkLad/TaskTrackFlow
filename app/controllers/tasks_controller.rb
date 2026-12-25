@@ -32,11 +32,12 @@ class TasksController < ApplicationController
   def create
     @task = current_user.tasks.new(task_params)
     if @task.title.present? && @task.body.present? && @task.save
-      redirect_to tasks_path(@task), notice: "Task was successfully created."
+      redirect_to tasks_path, notice: "Task was successfully created."
     else
       @task.errors.add(:title, "can't be blank") if @task.title.blank?
       @task.errors.add(:body, "can't be blank") if @task.body.blank?
-      render :new
+      @user = current_user
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -47,7 +48,7 @@ class TasksController < ApplicationController
     if @task.update(task_params)
       redirect_to task_path(@task), notice: "Task was successfully updated."
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

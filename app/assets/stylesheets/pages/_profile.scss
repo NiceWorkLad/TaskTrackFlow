@@ -37,14 +37,4 @@
   vertical-align: top;
 }
 
-.page-profile__section--danger {
-  .page-profile__heading { color: var(--accent-color); }
-
-  .base-btn-2 {
-    border-color: var(--accent-color);
-    box-shadow: 3px 3px 0 var(--accent-color);
-  }
-
-  .base-btn-2:hover { box-shadow: 6px 6px 0 var(--accent-color); }
-  .base-btn-2:active { box-shadow: 0 0 0 var(--accent-color); }
-}
+.page-profile__section--danger .page-profile__heading { color: var(--accent-color); }

@@ -20,6 +20,18 @@ RSpec.describe "Tasks", type: :request do
       }.to change(owner.tasks, :count).by(1)
     end
 
+    it "shows what is missing and keeps what was typed" do
+      owner.update!(email_verified: true)
+      sign_in owner
+
+      expect {
+        post tasks_path, params: { task: { title: " ", body: "Some notes" } }
+      }.not_to change(Task, :count)
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to include("Title can&#39;t be blank", "Some notes")
+    end
+
     it "sends a signed-out visitor to the sign-in page" do
       expect {
         post tasks_path, params: { task: { title: "New task", body: "Some notes" } }
