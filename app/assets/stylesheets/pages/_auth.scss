@@ -1,0 +1,78 @@
+// Log in and sign up.
+.page-auth {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 460px);
+  margin: 2.5rem auto 3.5rem;
+  padding: 2rem;
+  border: 2px solid var(--border-default);
+  box-shadow: 5px 5px 0 var(--border-default);
+
+  h1 { margin: 0 0 1.5rem; font-size: 2.2rem; }
+
+  a { text-decoration: underline; }
+
+  .form-label {
+    margin-top: 0;
+    font-family: "DM Serif Text", serif;
+    font-weight: 400;
+  }
+
+  .form-input { font-weight: 400; }
+
+  .form-checkbox-group {
+    margin: 0 0 1.5rem;
+
+    .form-checkbox { margin: 0; }
+    .form-label { margin: 0; cursor: pointer; }
+  }
+
+  .base-btn-2 {
+    display: block;
+    width: 100%;
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+    font-size: 1.2rem;
+  }
+
+  .none-btn { display: block; width: 100%; }
+
+  .gsi-material-button {
+    width: 100%;
+    max-width: none;
+    height: 46px;
+    border-radius: 0;
+  }
+
+  .gsi-material-button-content-wrapper { justify-content: center; }
+  .gsi-material-button-contents { flex-grow: 0; }
+  .gsi-material-button-icon svg { width: 20px; height: 20px; }
+}
+
+.page-auth__hint {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.page-auth__terms { margin: 0 0 1.25rem; }
+
+// "or", with a line on each side.
+.page-auth__or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--text-muted);
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--border-default);
+  }
+}
+
+.page-auth__switch { margin: 1.5rem 0 0; text-align: center; }
+
+@media (max-width: 480px) {
+  .page-auth { padding: 1.25rem; }
+}

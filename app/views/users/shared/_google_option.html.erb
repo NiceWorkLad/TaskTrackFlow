@@ -1,0 +1,4 @@
+<% if devise_mapping.omniauthable? %>
+  <div class="page-auth__or"><span>or</span></div>
+  <%= render "users/shared/google_button", resource_name: resource_name, label: label %>
+<% end %>

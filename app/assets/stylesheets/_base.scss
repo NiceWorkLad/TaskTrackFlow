@@ -12,22 +12,20 @@ body {
   color: var(--text-primary);
 }
 
-.notice {
-  background-color: var(--bg-success);
-  color:var(--text-success); ;
-  border: 1px solid var(--border-success);
+.notice,
+.alert {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-default);
   padding: 12px 20px;
   margin: 16px 0;
   border-radius: 4px;
 }
 
 .alert {
-  background-color: var(--bg-error);
-  color: var(--text-error);
-  border: 1px solid var(--border-error);
-  padding: 12px 20px;
-  margin: 16px 0;
-  border-radius: 4px;
+  max-width: 720px;
+  margin: 16px auto;
+  border-color: var(--accent-color);
 }
 
 .container {
