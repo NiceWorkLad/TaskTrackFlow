@@ -1,16 +1,12 @@
-<div class="task-list task-display-list-container">
+<div class="task-rows">
   <% tasks.each do |task| %>
-    <div class="task-item task-card-display-list">
-      <%= link_to task_path(task), class: "", data: { turbo_frame: "_top" } do %>
-        <div class="task-display-list">
-          <p class="task-card__title word-wrap-word-break"><%= truncate task.title,  length: 40, separator: '', omission: '...' %></p>
-          <div class="task-card-display-list-info">
-            <time class="task-card__created" datetime="<%= task.created_at.iso8601 %>"><%= time_ago_in_words(task.created_at) %> ago</time>
-            <p class="status-tag"><%= task.status %></p>
-          </div>
-        </div>
+    <%= link_to task_path(task), class: "task-row", data: { turbo_frame: "_top" } do %>
+      <span class="task-row__title wrap-text-word-break"><%= truncate task.title, length: 80, separator: " " %></span>
+      <% unless own_list %>
+        <span class="task-row__username wrap-text-word-break">by <%= truncate task.user&.username, length: 40 %></span>
       <% end %>
-
-    </div>
+      <time class="task-updated" datetime="<%= task.updated_at.iso8601 %>">Updated <%= time_ago_in_words(task.updated_at) %> ago</time>
+      <span class="task-row__tags"><%= render "tasks/tags", task: task %></span>
+    <% end %>
   <% end %>
 </div>

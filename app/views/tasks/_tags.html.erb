@@ -1,0 +1,7 @@
+<% if task.completed? %>
+  <span class="task-tag task-tag--done"><%= render "shared/icons/check" %> Done</span>
+<% elsif task.due_date.present? %>
+  <time class="task-tag <%= "task-tag--overdue" if task_overdue?(task) %>" datetime="<%= task.due_date.iso8601 %>">
+    <%= render "shared/icons/calendar" %> <%= task_due_text(task) %>
+  </time>
+<% end %>
