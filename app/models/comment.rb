@@ -22,7 +22,7 @@ class Comment < ApplicationRecord
       task, :comments,
       target: "replies-section-#{parent_id}",
       partial: "comments/reply",
-      locals: { comment: self, viewer: nil }
+      locals: { comment: self }
     )
 
       broadcast_replies_button(parent)
@@ -31,7 +31,7 @@ class Comment < ApplicationRecord
         task, :comments,
         target: "comments",
         partial: "comments/comment",
-        locals: { comment: self, viewer: nil }
+        locals: { comment: self }
       )
     end
   end

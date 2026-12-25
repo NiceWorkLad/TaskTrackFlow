@@ -1,116 +1,113 @@
-.comments-section {
-  padding:0px;
-  display:flex;
-  flex-direction:column;
-  justify-content: center;
-  width:70%;
-  justify-self: center;
+.comments {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-default);
 }
 
-.reply-section {
-    margin-left: 35px;
-}
-
-.comment-box {
-  border:solid 2px #f1f1f1;
-  margin:5px;
-  padding: 5px 20px;
-  box-shadow: 2px 2px 2px #a1a1a1;
-  display:flex;
-  flex-direction: column;
-  justify-content:left;
-}
-
-.comment-user {
-  display:flex;
-  gap:20px;
-  flex-direction:row;
-  align-items:center;
-}
-
-.comment-body {
-  text-align: left;
-  font-size: 18px;
-  p {
-	  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-	  padding: 0px;
-	  margin: 0px;
-  }
-}
-
-.comment-username{
-  font-size: 20px;
-  margin: 0px;
-}
-.comment-time {
-	margin: 0px;
-}
-
-.comment-buttons {
+.comments__heading {
   display: flex;
-  flex-direction: row;
-  justify-content:right;
-  gap: 5px;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+
+  svg { width: 26px; height: 26px; }
+  svg:hover { color: inherit; }
 }
 
+.comments__login { text-decoration: underline; }
 
-.comment-button {
-  padding: 2px;
-  background: white;
+.comments__empty { color: var(--text-muted); }
+
+// Comments arrive live, so CSS decides whether there are any.
+#comments:has(.comment) + .comments__empty { display: none; }
+
+.comment-form {
+  margin-bottom: 1.5rem;
+
+  .form-textarea {
+    display: block;
+    min-height: 90px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .form-textarea::placeholder { color: var(--text-muted); font-style: italic; }
 }
 
-.comment-button:hover {
-  transform: translate(-2px, -2px);
+.comment-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
-@media (max-width: 768px) {
-  .comments-section {
-    width: 90%;
-  }
-
-  .comment-box {
-    padding: 5px 12px;
-  }
-
-  .comment-user {
-    gap: 10px;
-  }
-
-  .comment-body {
-    font-size: 16px;
-  }
-
-  .comment-username {
-    font-size: 18px;
-  }
+.comment-form__hint {
+  margin-right: auto;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
-@media (max-width: 480px) {
-  .comments-section {
-    width: 100%;
-  }
+.comment-thread { margin-bottom: 1rem; }
 
-  .reply-section {
-    margin-left: 15px;
-  }
-
-  .comment-box {
-    margin: 5px 0;
-    padding: 5px 10px;
-  }
-
-  .comment-user {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .comment-buttons {
-    flex-wrap: wrap;
-  }
+.comment {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border-default);
+  border-radius: 5px;
 }
 
+// Replies and the reply form hang off the comment they belong to.
+.comment-replies {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border-default);
+}
 
+.comment__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.comment__username { margin: 0; font-size: 1.15rem; }
+
+.comment__time { color: var(--text-muted); font-size: 0.9rem; }
+
+.comment__body {
+  margin: 0.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.comment__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.comment__actions,
+.comment-form__actions {
+  .base-btn-2-mini {
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    font-family: "DM Serif Text", serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  .base-btn-2-mini:focus-visible { outline: 3px solid var(--danger-color); }
+}
+
+.comment__delete:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
 
 // Wrappers revealed by viewer_controller.js shouldn't affect the button layout
 [data-controller~="viewer"]:not([hidden]) {

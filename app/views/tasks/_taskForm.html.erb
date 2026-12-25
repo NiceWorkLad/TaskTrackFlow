@@ -43,7 +43,7 @@
     <fieldset class="task-form__fieldset" aria-describedby="visibility-hint">
       <legend class="form-label">Visibility</legend>
       <div class="switch">
-        <% [["Public", 0, "globe"], ["Unlisted", 1, "link"], ["Private", 2, "lock"]].each do |label, value, icon| %>
+        <% TasksHelper::VISIBILITIES.each do |value, (label, icon)| %>
           <label class="switch__option">
             <%= form.radio_button :visibility, value %>
             <span><%= render "shared/icons/#{icon}" %> <%= label %></span>

@@ -1,4 +1,6 @@
 module TasksHelper
+  VISIBILITIES = { 0 => [ "Public", "globe" ], 1 => [ "Unlisted", "link" ], 2 => [ "Private", "lock" ] }.freeze
+
   def task_overdue?(task)
     task.due_date.present? && task.due_date < Date.current
   end
