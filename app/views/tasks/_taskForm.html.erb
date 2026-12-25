@@ -1,7 +1,7 @@
-<%= form_with(model: task, local: true, class: "base-form") do |form| %>
+<%= form_with(model: task, class: "task-form") do |form| %>
   <% if task.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(task.errors.count, "error") %> prohibited this task from being saved:</h2>
+    <div id="error_explanation" role="alert">
+      <h2>This task wasn't saved:</h2>
       <ul>
         <% task.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -11,49 +11,65 @@
   <% end %>
 
   <div class="form-group">
-    <%= form.label :title, "Heading", class: "form-label" %>
+    <%= form.label :title, "Title", class: "form-label" %>
     <%= form.text_field :title, class: "form-input", placeholder: "Enter task title", required: true %>
   </div>
 
   <div class="form-group">
-    <%= form.label :description, "description (optional)", class: "form-label" %>
-    <%= form.text_field:description, class: "form-input", placeholder: "A little about the task" %>
+    <%= form.label :description, class: "form-label" do %>
+      Description <span class="task-form__optional">(optional)</span>
+    <% end %>
+    <%= form.text_field :description, class: "form-input", placeholder: "A little about the task" %>
   </div>
 
-
   <div class="form-group">
-    <%= form.label :body, "Text Body", class: "form-label" %>
-    <%# <div class="markdown-explain">
-      <a href="https://www.markdownguide.org/basic-syntax/">Learn About Markdown</a>
-   </div> %>
-    <%= form.text_area :body, class: "form-textarea", placeholder: "User Markdown to Create your Body",
+    <%= form.label :body, "Body", class: "form-label" %>
+    <%= form.text_area :body, class: "form-textarea", placeholder: "Write your task here", "aria-describedby": "body-hint",
       data: { controller: "auto-grow", action: "input->auto-grow#resize" }, required: true %>
+    <p class="task-form__hint" id="body-hint">
+      You can format this with <%= link_to "Markdown", "https://www.markdownguide.org/basic-syntax/", target: "_blank", rel: "noopener" %>,
+      like **bold** or a # heading.
+    </p>
   </div>
 
-  <div class="form-group">
-    <%= form.label :due_date, class: "form-label" %>
-    <%= form.date_field :due_date, class: "form-input" %>
+  <div class="task-form__row">
+    <div class="form-group">
+      <%= form.label :due_date, class: "form-label" do %>
+        Due date <span class="task-form__optional">(optional)</span>
+      <% end %>
+      <%= form.date_field :due_date, class: "form-input" %>
+    </div>
+
+    <fieldset class="task-form__fieldset" aria-describedby="visibility-hint">
+      <legend class="form-label">Visibility</legend>
+      <div class="switch">
+        <% TasksHelper::VISIBILITIES.each do |value, (label, icon)| %>
+          <label class="switch__option">
+            <%= form.radio_button :visibility, value %>
+            <span><%= render "shared/icons/#{icon}" %> <%= label %></span>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
   </div>
-
-  <div class="form-checkbox-group">
-    <%= form.check_box :completed, class: "form-checkbox" %>
-    <%= form.label :completed, "Mark as complete", class: "form-label", style: "margin-bottom: 0" %>
-  </div>
-
-  <div class="form-checkbox-group">
-    <%= form.label :visibility, "Visibility", class: "form-label" %>
-    <%= form.select :visibility, [["Public", 0], ["Unlisted", 1], ["Private", 2]], {}, class: "form-input" %>
-  </div>
-
-  <div class="form-actions">
-
-    <%= link_to 'Cancel', tasks_path, class: "base-btn-2", style: "text-decoration: none" %>
+  <p class="task-form__hint form-group" id="visibility-hint">
+    Public tasks are listed for everyone. Unlisted ones can be opened by anyone with the link. Private ones are only for you.
+  </p>
 
   <% if task.persisted? %>
-      <%= form.submit 'Save Changes', class: 'base-btn-2' %>
-      <%= link_to "Delete",task_path(@task), class: 'base-btn-2' , data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-    <% else %>
-    <%= form.submit 'Create', class: 'base-btn-2' %>
+    <div class="form-checkbox-group">
+      <%= form.check_box :completed, class: "form-checkbox" %>
+      <%= form.label :completed, "Mark as complete", class: "form-label", style: "margin-bottom: 0" %>
+    </div>
   <% end %>
+
+  <div class="task-form__actions">
+    <%= form.submit task.persisted? ? "Save changes" : "Create task", class: "base-btn-2 base-btn-2--primary" %>
+    <%= link_to "Cancel", task.persisted? ? task_path(task) : tasks_path, class: "base-btn-2" %>
+    <% if task.persisted? %>
+      <%= link_to task_path(task), class: "base-btn-2 base-btn-2--danger", data: { turbo_method: :delete, turbo_confirm: "Delete this task? This can't be undone." } do %>
+        <%= render "shared/icons/trash" %> Delete
+      <% end %>
+    <% end %>
   </div>
 <% end %>

@@ -1,0 +1,62 @@
+// A row of radio buttons shown as one switch: theme, task visibility.
+.switch {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--border-default);
+  box-shadow: 3px 3px 0 var(--border-default);
+}
+
+// Hidden from view, still there for screen readers and the keyboard.
+.switch__legend,
+.switch__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.switch__option {
+  position: relative;
+  cursor: pointer;
+
+  & + & { border-left: 2px solid var(--border-default); }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    font-family: "DM Serif Text", serif;
+    font-size: 1.1rem;
+  }
+
+  svg { width: 20px; height: 20px; }
+
+  // The site-wide color fade makes icons lag behind their label when picked.
+  span, svg, svg * { transition: none; }
+
+  svg:hover { color: inherit; }
+
+  span:hover { background: var(--bg-secondary); }
+
+  input:checked + span {
+    background: var(--border-default);
+    color: var(--bg-primary);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--danger-color);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .switch__option span {
+    padding: 0.6rem 0.7rem;
+    font-size: 1rem;
+  }
+}

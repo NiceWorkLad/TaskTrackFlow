@@ -1,36 +1,20 @@
-<%= form_with model: [comment.task, Comment.new],
-      class: "comment-reply-form",
+<%= form_with model: [ comment.task, Comment.new ],
+      class: "comment-form",
       data: {
         controller: "form visibility",
         action: "turbo:submit-end->visibility#hideAfterSubmit",
         visibility_targets_param: "comment-form-#{comment.id}"
       } do |form| %>
-
-  <div class="comment-box">
-    <div class="comment-user">
-      <h4 class="comment-username"><%= comment.user.username %></h4>
-      <p class="comment-time">0 min ago</p>
-    </div>
-
-    <%= form.hidden_field :parent_id, value: comment.id %>
-
-    <%= form.text_area :body,
-          data: { action: "keydown->form#submitOnEnter" },
-          placeholder: "Write a reply...",
-          class: "comment-body",
-          required: true %>
-
-    <div class="comment-buttons">
-      <%= form.submit "Reply", class: "base-btn-2-mini" %>
-
-      <button
-        type="button"
-        data-action="visibility#hide"
-        data-visibility-targets-param="comment-form-<%= comment.id %>"
-        class="base-btn-2-mini">
-        Cancel
-      </button>
-    </div>
+  <%= form.hidden_field :parent_id, value: comment.id, id: "reply-parent-#{comment.id}" %>
+  <%= form.text_area :body,
+        id: "reply-body-#{comment.id}",
+        class: "form-textarea",
+        placeholder: "Reply to #{comment.user.username}...",
+        "aria-label": "Your reply to #{comment.user.username}",
+        data: { controller: "auto-grow", action: "keydown->form#submitOnEnter input->auto-grow#resize" },
+        required: true %>
+  <div class="comment-form__actions">
+    <button type="button" class="base-btn-2-mini" data-action="visibility#hide" data-visibility-targets-param="comment-form-<%= comment.id %>">Cancel</button>
+    <%= form.submit "Reply", class: "base-btn-2-mini base-btn-2--primary" %>
   </div>
-
 <% end %>

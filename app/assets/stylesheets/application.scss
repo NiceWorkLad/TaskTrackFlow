@@ -20,13 +20,18 @@
 @use "taskList";
 @use "components/footer";
 @use "components/form";
+@use "markdown";
 @use "components/alerts";
 @use "components/cards";
+@use "components/switch";
 
 @use "pages/show";
 @use "pages/docs";
 @use "pages/document";
 @use "pages/home";
+@use "pages/profile";
+@use "pages/taskForm";
+@use "pages/dev";
 
 
 

@@ -1,0 +1,45 @@
+<%# A searchable list of tasks. own_list: the signed-in user's tasks, not the public ones. %>
+<div class="container">
+  <%# The header is inside the frame so the view switch and Clear button stay current. %>
+  <%= turbo_frame_tag "tasks_view", data: { turbo_action: "advance" } do %>
+    <header class="tasks-header">
+      <h1 class="task-list-title"><%= title %></h1>
+      <% if own_list %>
+        <%= link_to new_task_path, class: "base-btn-2 tasks-header__new", data: { turbo_frame: "_top" } do %>
+          <%= render "shared/icons/plus" %> New task
+        <% end %>
+      <% end %>
+    </header>
+
+    <div class="tasks-toolbar">
+      <%= render "tasks/search" %>
+      <nav class="view-toggle" aria-label="Layout">
+        <% %w[grid list].each do |mode| %>
+          <%= link_to url_for(view: mode, query: params[:query].presence),
+                class: "view-toggle__option", "aria-current": ("true" if @view_mode == mode) do %>
+            <%= render "shared/icons/#{mode}" %> <%= mode.capitalize %>
+          <% end %>
+        <% end %>
+      </nav>
+    </div>
+
+    <% if @tasks.any? %>
+      <%= render "tasks/#{@view_mode}", tasks: @tasks, own_list: own_list %>
+    <% else %>
+      <div class="tasks-empty">
+        <% if params[:query].present? %>
+          <h2>No tasks match your search</h2>
+          <p class="wrap-text-word-break">Nothing found for “<%= params[:query] %>”.</p>
+          <%= link_to "Clear search", request.path, class: "base-btn-2" %>
+        <% elsif own_list %>
+          <h2>No tasks yet</h2>
+          <p>Create your first one to get started.</p>
+          <%= link_to "Create a task", new_task_path, class: "base-btn-2", data: { turbo_frame: "_top" } %>
+        <% else %>
+          <h2>No public tasks yet</h2>
+          <p>Tasks that people make public will show up here.</p>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

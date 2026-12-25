@@ -1,0 +1,17 @@
+<%# A legal document. title: its heading; body: the partial holding its text. %>
+<% content_for :title, "#{title} | Task Track Flow" %>
+<div class="page-document">
+  <%= link_to docs_path, class: "base-btn-2 page-document__back" do %>
+    <%= render "shared/icons/back" %> Back to Docs
+  <% end %>
+
+  <h1 class="page-document__title"><%= title %></h1>
+
+  <article class="page-document__body">
+    <%= render body %>
+  </article>
+
+  <%= link_to docs_path, class: "base-btn-2 page-document__back" do %>
+    <%= render "shared/icons/back" %> Back to Docs
+  <% end %>
+</div>

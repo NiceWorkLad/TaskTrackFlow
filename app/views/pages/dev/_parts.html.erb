@@ -1,0 +1,79 @@
+<section class="page-dev__figure" id="buttons">
+  <h2><span>Fig. 1</span> Buttons</h2>
+  <div class="page-dev__parts">
+    <figure><button type="button" class="base-btn-2">Standard</button><figcaption>base-btn-2</figcaption></figure>
+    <figure><button type="button" class="base-btn-2 base-btn-2--primary">Main action</button><figcaption>base-btn-2--primary</figcaption></figure>
+    <figure><button type="button" class="base-btn-2 base-btn-2--danger">Delete</button><figcaption>base-btn-2--danger</figcaption></figure>
+    <figure><button type="button" class="base-btn-2-mini">Mini</button><figcaption>base-btn-2-mini</figcaption></figure>
+    <figure><button type="button" class="base-btn-1"><span>Wipe</span></button><figcaption>base-btn-1</figcaption></figure>
+    <figure><button type="button" class="base-btn-3"><span class="c-tr"></span><span class="c-bl"></span>Corners</button><figcaption>base-btn-3</figcaption></figure>
+    <figure><button type="button" class="base-btn-4" data-label="Glitch">Glitch</button><figcaption>base-btn-4</figcaption></figure>
+    <figure><button type="button" class="base-btn-5"><span class="scan"></span>Scan</button><figcaption>base-btn-5</figcaption></figure>
+  </div>
+</section>
+
+<section class="page-dev__figure" id="icons">
+  <h2><span>Fig. 2</span> Icons</h2>
+  <div class="page-dev__icons">
+    <% dev_icons.each do |icon| %>
+      <figure><%= render "shared/icons/#{icon}" %><figcaption><%= icon %></figcaption></figure>
+    <% end %>
+  </div>
+</section>
+
+<section class="page-dev__figure" id="colors">
+  <h2><span>Fig. 3</span> Colors</h2>
+  <div class="page-dev__themes">
+    <% %w[light dark].each do |theme| %>
+      <div data-theme="<%= theme %>" class="page-dev__theme">
+        <h3><%= theme.capitalize %></h3>
+        <% %w[text-primary text-muted bg-primary bg-secondary border-default accent-color danger-color].each do |name| %>
+          <div class="page-dev__color"><span style="background: var(--<%= name %>)"></span>--<%= name %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="page-dev__figure" id="controls">
+  <h2><span>Fig. 4</span> Controls</h2>
+  <div class="page-dev__controls">
+    <div>
+      <h3>Theme switch</h3>
+      <p>This one is live and changes the whole site.</p>
+      <div class="switch" role="radiogroup" aria-label="Theme">
+        <% { "light" => "sun", "dark" => "moon", "device" => "device" }.each do |mode, icon| %>
+          <label class="switch__option">
+            <input type="radio" name="theme" value="<%= mode %>" autocomplete="off"
+                   data-theme-target="option" data-action="theme#choose">
+            <span><%= render "shared/icons/#{icon}" %> <%= mode.capitalize %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+    <div>
+      <h3>Growing text box</h3>
+      <p>It gets taller as you add lines.</p>
+      <textarea class="form-textarea" aria-label="Growing text box" placeholder="Press Enter a few times..."
+                data-controller="auto-grow" data-action="input->auto-grow#resize"></textarea>
+    </div>
+    <div>
+      <h3>Fields</h3>
+      <label class="form-label" for="dev-text">Text</label>
+      <input class="form-input" id="dev-text" type="text" placeholder="Type here">
+      <label class="form-label" for="dev-date">Date</label>
+      <input class="form-input" id="dev-date" type="date">
+      <label class="form-checkbox-group"><input class="form-checkbox" type="checkbox" checked> Checkbox</label>
+    </div>
+  </div>
+</section>
+
+<section class="page-dev__figure" id="tags">
+  <h2><span>Fig. 5</span> Task tags</h2>
+  <p>Worked out from a task's due date and whether it's complete.</p>
+  <div class="page-dev__parts">
+    <% { "due in 5 days" => { due_date: Date.current + 5 }, "due tomorrow" => { due_date: Date.current + 1 }, "due today" => { due_date: Date.current }, "3 days late" => { due_date: Date.current - 3 }, "completed" => { completed: true } }.each do |label, attributes| %>
+      <figure><%= render "tasks/tags", task: Task.new(attributes) %><figcaption><%= label %></figcaption></figure>
+    <% end %>
+  </div>
+</section>

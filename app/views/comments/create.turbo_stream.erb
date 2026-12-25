@@ -1,7 +1,7 @@
 <% if @comment.parent_id.present? %>
 
   <%= turbo_stream.prepend "replies-section-#{@comment.parent_id}" do %>
-    <%= render "comments/reply", comment: @comment, viewer: current_user %>
+    <%= render "comments/reply", comment: @comment %>
   <% end %>
 
   <%= turbo_stream.update "replies-button-container-#{@comment.parent_id}" do %>
@@ -11,9 +11,7 @@
 <% else %>
 
   <%= turbo_stream.prepend "comments" do %>
-    <%= render "comments/comment",
-           comment: @comment,
-           viewer: current_user %>
+    <%= render "comments/comment", comment: @comment %>
   <% end %>
 
 <% end %>

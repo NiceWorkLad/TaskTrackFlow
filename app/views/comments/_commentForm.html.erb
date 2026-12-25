@@ -1,31 +1,16 @@
-<%= form_with model: [@task, Comment.new],
+<%= form_with model: [ @task, Comment.new ],
       class: "comment-form",
-      data: {
-        controller: "form",
-        action: "turbo:submit-end->visibility#hideAfterSubmit",
-        visibility_targets_param: "comment-form-#{@task.id}"
-      } do |form| %>
-  <div class="comment-box">
-    <div class="comment-user">
-      <h4 class="comment-username"><%= current_user.username %></h4>
-    </div>
-
-    <%= form.text_area :body,
-          data: { action: "keydown->form#submitOnEnter" },
-          placeholder: "Write a comment...",
-          class: "comment-body",
-          required: true %>
-
-    <div class="comment-buttons">
-      <%= form.submit "Comment", class: "base-btn-2-mini" %>
-
-      <button
-        type="button"
-        data-action="visibility#hide"
-        data-visibility-targets-param="comment-form-<%= @task.id %>"
-        class="base-btn-2-mini">
-        Cancel
-      </button>
-    </div>
+      data: { controller: "form visibility", action: "turbo:submit-end->visibility#hideAfterSubmit" } do |form| %>
+  <%= form.text_area :body,
+        id: "new-comment-body",
+        class: "form-textarea",
+        placeholder: "Write a comment...",
+        "aria-label": "Your comment",
+        "aria-describedby": "new-comment-hint",
+        data: { controller: "auto-grow", action: "keydown->form#submitOnEnter input->auto-grow#resize" },
+        required: true %>
+  <div class="comment-form__actions">
+    <span class="comment-form__hint" id="new-comment-hint">Enter posts it, Shift + Enter adds a line.</span>
+    <%= form.submit "Comment", class: "base-btn-2 base-btn-2--primary" %>
   </div>
 <% end %>

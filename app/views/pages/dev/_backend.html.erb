@@ -1,0 +1,45 @@
+<section class="page-dev__figure" id="data">
+  <h2><span>Fig. 7</span> How the data fits together</h2>
+  <p>Read from the database's own structure. Private columns, like passwords, are left out.</p>
+  <div class="page-dev__tables">
+    <% { User => nil, Task => "one user has many tasks", Comment => "one task has many comments" }.each do |model, link| %>
+      <% if link %><div class="page-dev__link"><span><%= link %></span></div><% end %>
+      <table>
+        <caption><%= model.table_name %></caption>
+        <tbody>
+          <% dev_columns(model).each do |column| %>
+            <tr><th scope="row"><%= column.name %></th><td><%= column.type %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+  <p>A reply is a comment too: its <code>parent_id</code> points at the comment it answers.</p>
+</section>
+
+<section class="page-dev__figure" id="comment">
+  <h2><span>Fig. 8</span> Life of a comment</h2>
+  <ol class="page-dev__steps">
+    <li><strong>Browser</strong> You press Enter and Turbo sends the form without reloading the page.</li>
+    <li><strong>Route</strong> <code>POST /tasks/:task_id/comments</code> is matched to <code>comments#create</code>.</li>
+    <li><strong>Controller</strong> Checks that you're logged in and allowed to see the task.</li>
+    <li><strong>Model</strong> Checks the comment isn't blank, then saves it.</li>
+    <li><strong>Broadcast</strong> The new comment is sent to everyone who has the task open.</li>
+    <li><strong>Page</strong> Turbo adds it to the top of the list.</li>
+  </ol>
+</section>
+
+<section class="page-dev__figure" id="routes">
+  <h2><span>Fig. 9</span> Routes</h2>
+  <p>The app's main addresses and the code that handles each one. Logging in and signing up are left out.</p>
+  <div class="page-dev__scroll" tabindex="0" role="region" aria-label="Routes">
+    <table class="page-dev__routes">
+      <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Handled by</th></tr></thead>
+      <tbody>
+        <% dev_routes.each do |verb, path, handler| %>
+          <tr><td><%= verb %></td><td><%= path %></td><td><%= handler %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

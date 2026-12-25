@@ -1,0 +1,88 @@
+// New and edit task pages.
+.page-task-form {
+  max-width: 720px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+
+  h1 { margin: 0 0 1.5rem; font-size: 2.5rem; }
+
+  .base-btn-2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.6rem 1.25rem;
+    font-family: "DM Serif Text", serif;
+    font-size: 1.1rem;
+
+    svg { width: 20px; height: 20px; }
+    svg:hover { color: inherit; }
+  }
+}
+
+.page-task-form__notice {
+  padding: 1.5rem;
+  border: 2px solid var(--border-default);
+  box-shadow: 5px 5px 0 var(--border-default);
+
+  p { margin: 0 0 1.25rem; font-size: 1.1rem; }
+}
+
+.task-form {
+  .form-label {
+    margin-top: 0;
+    font-family: "DM Serif Text", serif;
+    font-weight: 400;
+  }
+
+  .form-input, .form-textarea { font-weight: 400; }
+  .form-textarea { min-height: 220px; line-height: 1.5; }
+  .form-textarea::placeholder { color: var(--text-muted); font-style: italic; }
+
+  // The browser draws the date picker's icon, so tell it which theme is on.
+  [data-theme="dark"] & input[type="date"] { color-scheme: dark; }
+}
+
+.task-form__hint {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+
+  a { text-decoration: underline; }
+}
+
+// Sits under the due date and visibility row.
+.task-form__hint.form-group { margin: -0.5rem 0 1.5rem; }
+
+.task-form__optional { color: var(--text-muted); font-size: 0.95rem; }
+
+.task-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+
+  .switch { margin: 0; }
+}
+
+.task-form__fieldset {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+
+  legend { padding: 0; }
+}
+
+.task-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-default);
+
+  .base-btn-2--danger { margin-left: auto; }
+}
+
+@media (max-width: 600px) {
+  .page-task-form h1 { font-size: 2rem; }
+  .task-form__row { grid-template-columns: minmax(0, 1fr); }
+}

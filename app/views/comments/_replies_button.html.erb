@@ -7,6 +7,6 @@
     type="button"
     data-action="visibility#toggle"
     data-visibility-targets-param="replies-<%= comment.id %>">
-    <%= reply_count %> replies
+    <%= pluralize(reply_count, "reply") %>
   </button>
 <% end %>

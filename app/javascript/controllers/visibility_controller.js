@@ -1,10 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  connect() {
-    console.log("Visibility controller loaded")
-  }
-
   show(event) {
     this.setVisibility(event.params.targets, false)
 

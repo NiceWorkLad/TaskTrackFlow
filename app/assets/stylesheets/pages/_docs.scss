@@ -1,38 +1,80 @@
-.page-docs__container {
-    margin: 40px;
-    h2 {
-        font-size: 2rem;
-        text-align: center;
-    }
-    h3 {
-        margin-top: 40px;
-        font-size: 1.5rem;
-    }
-    h4 {
-      font-weight: 300;
-      font-size: 1.2rem;
-    }
+.page-docs {
+  max-width: 900px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+  line-height: 1.5;
+
+  h2 { margin: 0 0 0.75rem; font-size: 1.8rem; }
+  h3 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+  p { margin: 0; }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.3rem 0; font-family: "DM Serif Text", serif; }
+}
+
+.page-docs__header {
+  margin-bottom: 2.5rem;
+  text-align: center;
 }
 
 .page-docs__title {
-    border-bottom: solid 3px var(--border-default);
-    text-align: center;
-    justify-self: center;
-    margin-bottom: 0;
+  display: inline-block;
+  margin: 0;
+  border-bottom: 3px solid var(--border-default);
+  font-size: 2.5rem;
 }
 
-.page-docs__version {
-    text-align: center;
-    margin-top: 0;
-}
+.page-docs__version { color: var(--text-muted); }
 
 .page-docs__links {
-    display: flex;
-    flex-direction:row;
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  .base-btn-2 {
+    margin: 0;
+    padding: 0.6rem 1.25rem;
+    font-size: 1.1rem;
+  }
 }
 
-.page-docs__hr {
-    border-bottom: 1px solid var(--border-default);
-    width: 100%
+.page-docs__news {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border: 2px solid var(--border-default);
+  box-shadow: 5px 5px 0 var(--border-default);
+
+  ul { margin: 0.75rem 0 0; }
+  ul + h3 { margin-top: 1.5rem; }
+
+  .page-docs__date {
+    margin: -0.25rem 0 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+}
+
+.page-docs__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.page-docs__feature {
+  padding: 1.25rem;
+  border: 2px solid var(--border-default);
+  border-radius: 5px;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  svg { width: 24px; height: 24px; }
+  svg:hover { color: inherit; }
+
+  ul { margin: 0; }
 }

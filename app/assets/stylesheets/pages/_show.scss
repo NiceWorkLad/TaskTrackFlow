@@ -1,106 +1,88 @@
+// A single task and its comments.
 .page-show {
-	margin: 0 auto;
-	text-align: center;
+  max-width: 800px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1rem;
+
+  .base-btn-2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.6rem 1.25rem;
+    font-family: "DM Serif Text", serif;
+    font-size: 1.1rem;
+
+    svg { width: 20px; height: 20px; }
+    svg:hover { color: inherit; }
+  }
 }
 
-.page-show__task {
-	display: flex;
-	flex-direction: row;
+.page-show__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
-.page-show__details{
-	display:inline-flex;
-	flex-direction:column;
-	padding: 20px;
-}
-.page-show__creation {
-	display:inline-flex;
-	flex-direction:row;
-	justify-content: left;
-}
-
-.page-show__date {
-	display:inline-block;
-	font-style: italic;
-}
-
-.page-show__creator {
-	display: inline-block;
-	margin-right: 10px;
-}
-
-.page-show__creator-name {
-	display: inline-block;
-	font-size:18px;
-}
-
-.page-show__description {
-	display: inline-block;
-	text-align: left;
-    font-size:15px;
-	margin-top:5px;
-	margin: 0px;
-	font-style: italic;
+.page-show__header {
+  padding-bottom: 1.25rem;
+  border-bottom: 3px solid var(--border-default);
 }
 
 .page-show__title {
-	margin-bottom:0;
-	display:inline-block;
-	border-bottom: 3px solid var(--border-default);
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
 }
 
-.page-show__body {
-	text-align: left;
-	line-height: 1.6;
-	max-width: 900px;
-	padding: 20px;
-	border-radius: 8px;
-  background: var(--bg-primary);
-}
-
-.page-show__body p {
-	margin: 0 0 16px;
-}
-
-.page-show__body code {
-	padding: 2px 6px;
-	border-radius: 4px;
-	background: var(--bg-secondary);
-}
-
-.page-show__main {
-	display:inline-flex;
-	flex-direction: column;
-	flex-grow: 2;
-	max-width:70%;
+.page-show__description {
+  margin: 0.75rem 0 0;
+  font-size: 1.2rem;
+  font-style: italic;
 }
 
 .page-show__details {
-	display: flex;
-	flex-direction: column;
-	flex-grow:1;
-	max-width:30%;
-	border-left: 3px solid var(--border-default);
-  background-color: var(--bg-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-family: "DM Serif Text", serif;
+
+  > span:first-child {
+    margin-right: auto;
+    color: var(--text-muted);
+  }
 }
 
-.page-show__main-buttons {
-	display: flex;
-	justify-content: space-around;
+// The task's own text: the shared Markdown styles, without the box.
+.page-show__body.markdown-preview {
+  padding: 1.5rem 0;
+  border: 0;
+  background: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+
+  p, a { font-family: inherit; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.45rem; }
+  h3 { font-size: 1.25rem; }
+  h4, h5, h6 { font-size: 1.1rem; }
+  code, pre { background: var(--bg-secondary); }
+  pre code { background: none; }
 }
 
-@media (min-width: 1441px) {
+.page-show__denied {
+  padding: 3rem 1.25rem;
+  border: 2px dashed var(--border-default);
+  border-radius: 5px;
+  text-align: center;
 
+  h2 { margin: 0 0 1.5rem; }
 }
 
-@media (max-width: 787px) {
-	.page-show__details {
-		max-width: 100%
-	}
-	.page-show__main {
-		max-width: 100%
-	}
-	.page-show__task {
-		flex-direction: column;
-	}
+@media (max-width: 600px) {
+  .page-show__title { font-size: 2rem; }
 }

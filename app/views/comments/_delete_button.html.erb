@@ -1,0 +1,6 @@
+<span hidden data-controller="viewer" data-viewer-owner-id-value="<%= comment.user_id %>">
+  <%= button_to "Delete", task_comment_path(comment.task, comment),
+        method: :delete,
+        class: "base-btn-2-mini comment__delete",
+        form: { data: { turbo_confirm: "Delete this comment?" } } %>
+</span>
