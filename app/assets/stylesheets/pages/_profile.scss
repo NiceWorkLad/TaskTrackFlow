@@ -1,3 +1,50 @@
 .page-profile__container {
-    margin: 0 auto;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  .base-btn-2 {
+    display: inline-block;
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+  }
+}
+
+.page-profile__section {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.page-profile__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+
+  svg {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+  }
+
+  // The site-wide svg hover suggests a link; these are only labels.
+  svg:hover { color: inherit; }
+}
+
+.page-profile__details th {
+  padding-right: 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.page-profile__section--danger {
+  .page-profile__heading { color: var(--accent-color); }
+
+  .base-btn-2 {
+    border-color: var(--accent-color);
+    box-shadow: 3px 3px 0 var(--accent-color);
+  }
+
+  .base-btn-2:hover { box-shadow: 6px 6px 0 var(--accent-color); }
+  .base-btn-2:active { box-shadow: 0 0 0 var(--accent-color); }
 }

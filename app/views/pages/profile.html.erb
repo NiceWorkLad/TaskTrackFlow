@@ -1,3 +1,4 @@
+<div class="page-profile__container">
 <% if user_signed_in? %>
   <% user = current_user %>
   <% registration_fields = {
@@ -10,59 +11,69 @@
     "Number of tasks" => ->(u) { Task.where(user_id: u.id).count }
   } %>
 
-<div class="page-profile__container">
   <h1>My Profile</h1>
 
-  <table>
-    <tbody>
-      <% registration_fields.each do |label, field| %>
-        <% value = field.respond_to?(:call) ? field.call(user) : (user.respond_to?(field) ? user.public_send(field) : nil) %>
-        <% next if value.blank? %>
-        <tr>
-          <th style="text-align: left; padding-right: 1rem;"><%= label %>:</th>
-          <td class="wrap-text-word-break"><%= value.is_a?(Time) || value.is_a?(DateTime) ? l(value, format: :long) : value %></td>
-        </tr>
+  <section class="page-profile__section">
+    <h2 class="page-profile__heading"><%= render "shared/icons/account" %> Account details</h2>
+    <table class="page-profile__details">
+      <tbody>
+        <% registration_fields.each do |label, field| %>
+          <% value = field.respond_to?(:call) ? field.call(user) : (user.respond_to?(field) ? user.public_send(field) : nil) %>
+          <% next if value.blank? %>
+          <tr>
+            <th><%= label %>:</th>
+            <td class="wrap-text-word-break"><%= value.is_a?(Time) || value.is_a?(DateTime) ? l(value, format: :long) : value %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page-profile__section">
+    <h2 class="page-profile__heading"><%= render "shared/icons/theme" %> Appearance</h2>
+    <fieldset class="theme-switch">
+      <legend class="theme-switch__legend">Theme</legend>
+      <% { "light" => "sun", "dark" => "moon", "device" => "device" }.each do |mode, icon| %>
+        <label class="theme-switch__option">
+          <input type="radio" name="theme" value="<%= mode %>" autocomplete="off"
+                 data-theme-target="option" data-action="theme#choose">
+          <span><%= render "shared/icons/#{icon}" %> <%= mode.capitalize %></span>
+        </label>
       <% end %>
-    </tbody>
-  </table>
+    </fieldset>
+  </section>
 
-  <hr>
-  <h2>Appearance Settings</h2>
-  <div class="theme-settings">
-    <h3>Change Theme</h3>
-    <button data-action="click->theme#toggle" class='base-btn-2'>Toggle theme</button>
-  </div>
-  <h2>User Settings</h2>
-  <div class="username-settings">
-    <h3>Change Username</h3>
+  <section class="page-profile__section">
+    <h2 class="page-profile__heading"><%= render "shared/icons/edit" %> Username</h2>
     <%= form_with(model: user, url: settings_username_path, method: :patch, local: true) do |form| %>
-      <div class="field">
-        <%= form.label :username %>
-        <%= form.text_field :username, value: user.username, class: "form-control" %>
+      <div class="form-group">
+        <%= form.label :username, "New username", class: "form-label" %>
+        <%= form.text_field :username, value: user.username, class: "form-input" %>
       </div>
-      <div class="actions">
-        <%= form.submit "Update Username", class: "btn base-btn-2" %>
-      </div>
+      <%= form.submit "Update Username", class: "base-btn-2" %>
     <% end %>
-  </div>
-<hr>
-  <h2>Email Settings</h2>
-  <% if user.email_verified %>
-    <p> Email Verified </p>
-  <% else %>
-    <h4>Email Not Verified<h4>
-    <%= link_to "Verify Here", verify_path, class:"base-btn-2" %>
-  <% end%>
+  </section>
 
-<%= button_to "Logout", destroy_user_session_path,
-    method: :delete,
-    class: "base-btn-2" %>
+  <section class="page-profile__section">
+    <h2 class="page-profile__heading"><%= render "shared/icons/mail" %> Email</h2>
+    <% if user.email_verified %>
+      <p>Your email is verified.</p>
+    <% else %>
+      <p>Your email is not verified.</p>
+      <%= link_to "Verify Here", verify_path, class: "base-btn-2" %>
+    <% end %>
+  </section>
 
+  <section class="page-profile__section">
+    <h2 class="page-profile__heading"><%= render "shared/icons/logout" %> Log out</h2>
+    <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "base-btn-2" %>
+  </section>
 
-<h3>Cancel my account</h3>
-
-<div>Unhappy With Your account?<%= button_to "Cancel my account", registration_path(user), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "base-btn-2", method: :delete %></div>
-
+  <section class="page-profile__section page-profile__section--danger">
+    <h2 class="page-profile__heading"><%= render "shared/icons/trash" %> Cancel my account</h2>
+    <p>Unhappy with your account?</p>
+    <%= button_to "Cancel my account", registration_path(user), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, class: "base-btn-2", method: :delete %>
+  </section>
 <% else %>
   <h1>Profile</h1>
   <p>You must be signed in to view this page.</p>
