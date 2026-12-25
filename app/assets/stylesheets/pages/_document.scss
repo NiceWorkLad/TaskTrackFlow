@@ -1,10 +1,58 @@
-.pages-document__html {
-    width: 80%;
-    padding: 20px;
-    justify-self: center;
-	p {
-        font-size:15px;
-        line-height:normal;
-        margin:0;
-    }
+// Privacy Policy and Terms of Service.
+.page-document {
+  max-width: 720px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+.page-document__back.base-btn-2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  font-size: 1.1rem;
+
+  svg { width: 20px; height: 20px; }
+  svg:hover { color: inherit; }
+}
+
+.page-document__title {
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--border-default);
+  font-size: 2.5rem;
+}
+
+// Long text, so a plainer font than the site's display serif.
+.page-document__body {
+  margin-bottom: 2.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+
+  p, a { font-family: inherit; }
+  p { margin: 0 0 1rem; }
+  a { text-decoration: underline; }
+
+  h2 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    scroll-margin-top: 1rem;
+  }
+
+  h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
+
+  ul { margin: 0 0 1rem; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; }
+  address { margin: 0 0 1rem; font-style: normal; }
+}
+
+.page-document__body .page-document__date {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+
+  & + :not(.page-document__date) { margin-top: 1.25rem; }
 }

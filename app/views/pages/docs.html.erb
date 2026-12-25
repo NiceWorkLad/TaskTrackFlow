@@ -1,48 +1,71 @@
-<div class="page-docs__container">
-<h1 class="page-docs__title">Documentation</h1>
+<% content_for :title, "Documentation | Task Track Flow" %>
+<div class="page-docs">
+  <header class="page-docs__header">
+    <h1 class="page-docs__title">Documentation</h1>
+    <p class="page-docs__version">Version 0.1.6 (Nov 2026)</p>
+    <nav class="page-docs__links" aria-label="Policies">
+      <%= link_to "Privacy Policy", privacy_path, class: "base-btn-2" %>
+      <%= link_to "Terms of Service", terms_path, class: "base-btn-2" %>
+    </nav>
+  </header>
 
-<p class="page-docs__version">Version 0.1.6 (Nov 2026)</p>
+  <section class="page-docs__news">
+    <h2>Recent Changes</h2>
+    <h3>Comments are here!</h3>
+    <p>You can now leave comments and single nested replies to all and any tasks.</p>
+  </section>
 
-<div class="page-docs__links">
-  <%= link_to "Privacy Policy", privacy_path, class: "base-btn-2" %>
-  <%= link_to "Terms of Service", terms_path, class: "base-btn-2" %>
-</div>
+  <section>
+    <h2>State of the Site</h2>
+    <p>Index of all current features and functionality of the site. This is a work in progress and will be updated as new features are added. This web app is designed to maximize my own learning and create a solid running app step by step.</p>
 
-<h2>Recent Changes</h2>
-<h4>Comments are here!</h4>
-<p>You can now leave comments and single nested replies to all and any tasks.</p>
-
-<h2>State of the Site</h2>
-<p class='text-center'>Index of all current features and functionality of the site. This is a work in progress and will be updated as new features are added.This web app is designed to maximize my own learning and create a solid running app step by step</p>
-<h3>Tasks</h3>
-<hr class="page-docs__hr">
-<h4>Full Task CRUD (create read update destroy)</h4>
-<h4>Three Task visibilty states (Private, Unlisted, Public)</h4>
-<h4>Two index display options (Grid, List)</h4>
-<h4>Search bar</h4>
-<h3>Users</h3>
-<hr class="page-docs__hr">
-<h4>User Welcome Emails</h4>
-<h4>Email Pin authentication</h4>
-<h4>Google Auth still in testing mode (white list users)</h4>
-<h4>Profile Stats -</h4>
-<h4>Unlimted Username changes</h4>
-<h3>Pages</h3>
-<hr class="page-docs__hr">
-<h4>Private Profile Page</h4>
-<h4>Doc Page (This Page)</h4>
-<h4>Public Task List</h4>
-<h4>Personal Task List</h4>
-<h3>Comments</h3>
-<hr class="page-docs__hr">
-<h4>Comment creation and deletion</h4>
-<h4>Comments on public tasks</h4>
-<h4>Replies to comments</h4>
-<h4>Turbo updates to Live comments</h4>
-<h3>Accessibility</h3>
-<hr class="page-docs__hr">
-<h4>Keyboard Accessibility</h4>
-<h4>Visable Focus States</h4>
-<h4>Screen Reader Friendly</h4>
-<h4>Color Contrast</h4>
+    <div class="page-docs__features">
+      <section class="page-docs__feature">
+        <h3><%= render "shared/icons/list" %> Tasks</h3>
+        <ul>
+          <li>Full Task CRUD (create read update destroy)</li>
+          <li>Three Task visibility states (Private, Unlisted, Public)</li>
+          <li>Two index display options (Grid, List)</li>
+          <li>Search bar</li>
+        </ul>
+      </section>
+      <section class="page-docs__feature">
+        <h3><%= render "shared/icons/account" %> Users</h3>
+        <ul>
+          <li>User Welcome Emails</li>
+          <li>Email Pin authentication</li>
+          <li>Google Auth still in testing mode (white list users)</li>
+          <li>Profile Stats</li>
+          <li>Unlimited Username changes</li>
+        </ul>
+      </section>
+      <section class="page-docs__feature">
+        <h3><%= render "shared/icons/page" %> Pages</h3>
+        <ul>
+          <li>Private Profile Page</li>
+          <li>Doc Page (This Page)</li>
+          <li>Public Task List</li>
+          <li>Personal Task List</li>
+        </ul>
+      </section>
+      <section class="page-docs__feature">
+        <h3><%= render "shared/icons/comment" %> Comments</h3>
+        <ul>
+          <li>Comment creation and deletion</li>
+          <li>Comments on public tasks</li>
+          <li>Replies to comments</li>
+          <li>Turbo updates to Live comments</li>
+        </ul>
+      </section>
+      <section class="page-docs__feature">
+        <h3><%= render "shared/icons/accessibility" %> Accessibility</h3>
+        <ul>
+          <li>Keyboard Accessibility</li>
+          <li>Visible Focus States</li>
+          <li>Screen Reader Friendly</li>
+          <li>Color Contrast</li>
+        </ul>
+      </section>
+    </div>
+  </section>
 </div>
