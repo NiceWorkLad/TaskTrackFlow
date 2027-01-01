@@ -1,4 +1,6 @@
 class VerifyController < ApplicationController
+  before_action :authenticate_user!
+
   # skip_before_action :redirect_if_unverified
   def new
     @user = current_user
@@ -14,13 +16,13 @@ class VerifyController < ApplicationController
   end
 
   def update
-    code = "#{params[:user][:pin_0]}#{params[:user][:pin_1]}#{params[:user][:pin_2]}#{params[:user][:pin_3]}"
+    code = params.require(:user).values_at(:pin_0, :pin_1, :pin_2, :pin_3).join
     @user = current_user
 
     if current_user.pin_sent_at.blank? || Time.current > current_user.pin_sent_at.advance(minutes: 15)
       flash.now[:alert] = "Your PIN has expired. Please request another."
-      render :new and return
-    elsif code.try(:to_i) == current_user.pin
+      render :edit
+    elsif code.to_i == current_user.pin
       current_user.update_attribute(:email_verified, true)
       redirect_to root_url, notice: "Your email address has been verified!"
     else

@@ -31,11 +31,9 @@ class TasksController < ApplicationController
 
   def create
     @task = current_user.tasks.new(task_params)
-    if @task.title.present? && @task.body.present? && @task.save
+    if save_complete_task
       redirect_to tasks_path, notice: "Task was successfully created."
     else
-      @task.errors.add(:title, "can't be blank") if @task.title.blank?
-      @task.errors.add(:body, "can't be blank") if @task.body.blank?
       @user = current_user
       render :new, status: :unprocessable_entity
     end
@@ -45,7 +43,8 @@ class TasksController < ApplicationController
   end
 
   def update
-    if @task.update(task_params)
+    @task.assign_attributes(task_params)
+    if save_complete_task
       redirect_to task_path(@task), notice: "Task was successfully updated."
     else
       render :edit, status: :unprocessable_entity
@@ -63,6 +62,14 @@ class TasksController < ApplicationController
   # belongs to someone else is a 404 rather than something they can change.
   def set_own_task
     @task = current_user.tasks.find(params[:id])
+  end
+
+  # Saves the task only if it has a title and a body, and says what is missing.
+  def save_complete_task
+    @task.validate
+    @task.errors.add(:title, :blank) if @task.title.blank?
+    @task.errors.add(:body, :blank) if @task.body.blank?
+    @task.errors.empty? && @task.save
   end
 
   def task_params

@@ -3,7 +3,7 @@ class Comment < ApplicationRecord
   belongs_to :task
 
   validates :body, presence: true
-  validate :parent_is_top_level_comment_on_same_task, if: :parent_id?
+  validate :parent_is_top_level_comment_on_same_task, if: -> { parent_id.present? }
   belongs_to :parent, class_name: "Comment", optional: true
   has_many :replies,
          class_name: "Comment",
