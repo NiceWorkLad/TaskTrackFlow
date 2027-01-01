@@ -89,6 +89,24 @@ RSpec.describe "Accounts", type: :request do
       expect(response.body).to include("goo@example.com", "Your email is verified.")
     end
 
+    it "locks out whoever signed up with the email before its owner did" do
+      squatter = open_session
+      squatter.post user_registration_path, params: { user: {
+        username: "squatter", email: "goo@example.com", password: "password123", password_confirmation: "password123"
+      } }
+      squatter.get profile_path
+      expect(squatter.response.body).to include("My Profile")
+
+      return_from_google(email: "goo@example.com")
+      get profile_path
+      expect(response.body).to include("My Profile")
+
+      squatter.get profile_path
+      expect(squatter.response.body).to include("You must be signed in")
+      squatter.post user_session_path, params: { user: { email: "goo@example.com", password: "password123" } }
+      expect(squatter.response).to have_http_status(422)
+    end
+
     it "explains when it doesn't work" do
       expect { return_from_google(email: nil) }.not_to change(User, :count)
 

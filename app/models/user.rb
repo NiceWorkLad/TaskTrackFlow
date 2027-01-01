@@ -11,12 +11,18 @@ class User < ApplicationRecord
        :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   after_create :send_welcome_email!
+  before_update :require_new_verification, if: :will_save_change_to_email?
 
   def self.from_omniauth(auth)
     user = find_for_authentication(email: auth.info.email)
 
     if user
-      user.update(
+      # Until the email is verified, the password may belong to someone who signed up
+      # with an address that isn't theirs. Changing it also ends their sessions.
+      user.password = Devise.friendly_token unless user.email_verified
+
+      user.update!(
+        email_verified: true,
         provider: auth.provider,
         uid: auth.uid,
         username: user.username.presence || username_from_omniauth(auth)
@@ -41,6 +47,13 @@ class User < ApplicationRecord
   end
 
   private
+
+  # A PIN sent to the old address proves nothing about the new one.
+  def require_new_verification
+    self.email_verified = false
+    self.pin = nil
+    self.pin_sent_at = nil
+  end
 
   def send_welcome_email!
     UserMailer.with(user: self).welcome_email.deliver_later

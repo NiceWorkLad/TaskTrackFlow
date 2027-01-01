@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Who can see a task", type: :request do
   let(:owner) { create_user("owner", email_verified: true) }
-  let(:visitor) { create_user("visitor") }
+  let(:visitor) { create_user("visitor", email_verified: true) }
 
   before do
     %w[Public Unlisted Private].each_with_index do |name, visibility|
