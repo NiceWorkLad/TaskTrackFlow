@@ -19,6 +19,12 @@ RSpec.describe UserMailer, type: :mailer do
     expect(described_class.with(user: user).welcome_email.body.encoded).to include("Hi reader@example.com,")
   end
 
+  it "tells a new user what they can do, with no empty points" do
+    points = Nokogiri::HTML(described_class.with(user: user).welcome_email.body.decoded).css("li").map { |point| point.text.strip }
+
+    expect(points).to match([ /\ACreate tasks/, /\AShare them/, /\AComment on tasks/ ])
+  end
+
   it "escapes HTML in a username" do
     user.username = "<b>x</b>"
 
