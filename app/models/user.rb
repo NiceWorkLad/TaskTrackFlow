@@ -13,7 +13,7 @@ class User < ApplicationRecord
   after_create :send_welcome_email!
 
   def self.from_omniauth(auth)
-    user = find_by(email: auth.info.email)
+    user = find_for_authentication(email: auth.info.email)
 
     if user
       user.update(

@@ -1,15 +1,12 @@
-require 'rails_helper'
+require "rails_helper"
 
-# Specs in this file have access to a helper object that includes
-# the CommentsHelper. For example:
-#
-# describe CommentsHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
 RSpec.describe CommentsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it "says how long ago a comment was written, with the exact time for machines" do
+    freeze_time do
+      time = Nokogiri::HTML.fragment(helper.comment_time(Comment.new(created_at: 5.minutes.ago))).at_css("time")
+
+      expect(time.text).to eq("5 minutes ago")
+      expect(Time.iso8601(time["datetime"])).to eq(5.minutes.ago)
+    end
+  end
 end

@@ -14,15 +14,15 @@ class CommentsController < ApplicationController
     else
       respond_to do |format|
         format.html do
-        redirect_to @task, alert: "Comment could not be added at this time."
-      end
+          redirect_to @task, alert: "Comment could not be added at this time."
+        end
 
-      format.turbo_stream do
-        redirect_to @task, alert: "Comment could not be added at this time."
+        format.turbo_stream do
+          redirect_to @task, alert: "Comment could not be added at this time."
+        end
       end
     end
   end
-end
 
   def destroy
     @comment = @task.comments.find(params[:id])
