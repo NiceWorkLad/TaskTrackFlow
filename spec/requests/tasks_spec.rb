@@ -13,11 +13,23 @@ RSpec.describe "Tasks", type: :request do
 
   describe "creating a task" do
     it "saves the task for the signed-in user" do
+      owner.update!(email_verified: true)
       sign_in owner
 
       expect {
         post tasks_path, params: { task: { title: "New task", body: "Some notes" } }
       }.to change(owner.tasks, :count).by(1)
+    end
+
+    it "refuses a user who hasn't verified their email, and says so" do
+      sign_in owner
+
+      expect {
+        post tasks_path, params: { task: { title: "New task", body: "Some notes" } }
+      }.not_to change(Task, :count)
+
+      follow_redirect!
+      expect(response.body).to include("Please verify your email before you can create a task.")
     end
 
     it "shows what is missing and keeps what was typed" do

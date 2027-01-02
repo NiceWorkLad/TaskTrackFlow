@@ -44,6 +44,16 @@ RSpec.describe User, type: :model do
     expect(Comment.all).to eq([ kept ])
   end
 
+  it "has to be verified again after changing email, with a new PIN" do
+    user = create_user(email_verified: true, pin: 1234, pin_sent_at: Time.current)
+
+    user.update!(username: "renamed")
+    expect(user.reload).to have_attributes(email_verified: true, pin: 1234)
+
+    user.update!(email: "moved@example.com")
+    expect(user.reload).to have_attributes(email_verified: false, pin: nil, pin_sent_at: nil)
+  end
+
   describe ".from_omniauth" do
     def google(email: "google@example.com", name: "Goo Gle")
       OmniAuth::AuthHash.new(provider: "google_oauth2", uid: "123", info: { email: email, name: name })
@@ -64,6 +74,21 @@ RSpec.describe User, type: :model do
 
       expect { expect(User.from_omniauth(google)).to eq(user) }.not_to change(User, :count)
       expect(user.reload).to have_attributes(username: "google", provider: "google_oauth2", uid: "123")
+    end
+
+    it "keeps the password of a user who had verified their email" do
+      user = create_user("google", email_verified: true)
+      User.from_omniauth(google)
+
+      expect(user.reload.valid_password?("password123")).to be(true)
+    end
+
+    it "drops the password of a user who never verified their email, as anyone could have set it" do
+      user = create_user("google")
+      User.from_omniauth(google)
+
+      expect(user.reload.valid_password?("password123")).to be(false)
+      expect(user.email_verified).to be(true)
     end
 
     it "finds an existing user whatever the case of the email" do

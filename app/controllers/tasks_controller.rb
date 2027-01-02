@@ -1,5 +1,6 @@
 class TasksController < ApplicationController
   before_action :authenticate_user!, except: [ :public_index, :show ]
+  before_action :require_verified_email, only: :create
   before_action :set_view_mode, only: [ :index, :public_index ]
   before_action :set_own_task, only: [ :edit, :update, :destroy ]
 
@@ -57,6 +58,11 @@ class TasksController < ApplicationController
   end
 
   private
+
+  # The new task page explains this and links to verification.
+  def require_verified_email
+    redirect_to new_task_path unless current_user.email_verified
+  end
 
   # Looks the task up among the signed-in user's own tasks, so a task that
   # belongs to someone else is a 404 rather than something they can change.

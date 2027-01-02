@@ -56,6 +56,27 @@ RSpec.describe "Email verification", type: :request do
       end
     end
 
+    it "stops checking PINs after 10 tries in a day, even the right one or a new one" do
+      counter = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails.cache).to receive(:increment) { |*args, **options| counter.increment(*args, **options) }
+
+      10.times { enter "9999" }
+      expect(response.body).to include("The code you entered is invalid.")
+
+      user.update!(pin: 4321, pin_sent_at: Time.current)
+      enter "4321"
+      expect(response).to redirect_to(verify_path)
+      expect(flash[:alert]).to include("Too many tries")
+      expect(user.reload.email_verified).to be(false)
+
+      travel 25.hours do
+        user.update!(pin_sent_at: Time.current)
+        sign_in user
+        enter "4321"
+        expect(user.reload.email_verified).to be(true)
+      end
+    end
+
     it "answers a request without a PIN as a bad request" do
       put verify_path
 

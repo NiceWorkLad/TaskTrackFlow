@@ -1,6 +1,10 @@
 class VerifyController < ApplicationController
   before_action :authenticate_user!
 
+  # Counted by email, so a new PIN or a new account doesn't give more tries.
+  rate_limit to: 10, within: 24.hours, only: :update, by: -> { current_user.email },
+             with: -> { redirect_to verify_path, alert: "Too many tries. Please wait a day and request a new PIN." }
+
   # skip_before_action :redirect_if_unverified
   def new
     @user = current_user
